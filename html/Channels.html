@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Популярные каналы — Story Vault</title>
+    <link rel="stylesheet" href="../css/HomeStyle.css" />
+</head>
+<body data-page="channels">
+
+    <input type="checkbox" id="menu" class="menuCheck" />
+
+    <div class="page">
+        <label for="menu" class="back" aria-hidden="true"></label>
+
+        <aside class="side" aria-label="Меню">
+            <div class="sideTop">
+                <div class="sideLogo">
+                    <a href="HomePage.html"><img class="logoImg" src="../static/Assets/logo.svg" alt="Story Vault" /></a>
+                </div>
+            </div>
+
+            <nav class="sideNav">
+                <a class="sideBtn" href="HomePage.html#home">
+                    <span class="ico icoHome" aria-hidden="true"></span>
+                    <span>Главная</span>
+                </a>
+                <a class="sideBtn" href="Create.html">
+                    <span class="ico icoPlus" aria-hidden="true"></span>
+                    <span>Создать</span>
+                </a>
+            </nav>
+
+            <div class="sideBlock">
+                <div class="sideTitle">Каналы</div>
+                <div id="popularList" class="popularBox"></div>
+            </div>
+        </aside>
+
+        <div class="main">
+            <header class="top">
+                <label for="menu" class="burger" aria-label="Открыть меню">
+                    <span class="burgerLine" aria-hidden="true"></span>
+                    <span class="burgerLine" aria-hidden="true"></span>
+                    <span class="burgerLine" aria-hidden="true"></span>
+                </label>
+
+                <a class="logo" href="HomePage.html">
+                    <img class="logoImg" src="../static/Assets/logo.svg" alt="Story Vault" />
+                </a>
+
+                <form class="search" action="#" method="get">
+                    <input class="searchIn" type="search" name="q" placeholder="Введите запрос" />
+                    <button class="searchBtn" type="submit" aria-label="Найти">
+                        <span class="ico icoSearch" aria-hidden="true"></span>
+                    </button>
+                </form>
+            </header>
+
+            <main class="feed">
+                <h1 class="h1">Каналы</h1>
+                <div id="channelsPopularList" class="channelsListBox"></div>
+            </main>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <a class="fBtn" href="HomePage.html#home">
+            <span class="ico icoHome" aria-hidden="true"></span>
+            <span class="fTxt">Главная</span>
+        </a>
+        <a class="fBtn fCreate" href="Create.html" aria-label="Создать">
+            <span class="icoBig icoCreateBig" aria-hidden="true"></span>
+            <span class="fTxt">Создать</span>
+        </a>
+        <a class="fBtn" href="Channels.html">
+            <span class="ico icoChannels" aria-hidden="true"></span>
+            <span class="fTxt">Каналы</span>
+        </a>
+    </footer>
+    <script type="module" src="../js/app.js"></script>
+</body>
+</html>

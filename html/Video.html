@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Видео — Story Vault</title>
+    <link rel="stylesheet" href="../css/HomeStyle.css" />
+</head>
+<body data-page="video">
+
+    <input type="checkbox" id="menu" class="menuCheck" />
+
+    <div class="page">
+        <label for="menu" class="back" aria-hidden="true"></label>
+
+        <aside class="side" aria-label="Меню">
+            <div class="sideTop">
+                <div class="sideLogo">
+                    <a href="HomePage.html"><img class="logoImg" src="../static/Assets/logo.svg" alt="Story Vault" /></a>
+                </div>
+            </div>
+
+            <nav class="sideNav">
+                <a class="sideBtn" href="HomePage.html">
+                    <span class="ico icoHome" aria-hidden="true"></span>
+                    <span>Главная</span>
+                </a>
+                <a class="sideBtn" href="Create.html">
+                    <span class="ico icoPlus" aria-hidden="true"></span>
+                    <span>Создать</span>
+                </a>
+            </nav>
+
+            <div class="sideBlock">
+                <div class="sideTitle">Популярные каналы</div>
+                <div id="popularList" class="popularBox"></div>
+            </div>
+        </aside>
+
+        <div class="main">
+            <header class="top">
+                <label for="menu" class="burger" aria-label="Открыть меню">
+                    <span class="burgerLine" aria-hidden="true"></span>
+                    <span class="burgerLine" aria-hidden="true"></span>
+                    <span class="burgerLine" aria-hidden="true"></span>
+                </label>
+
+                <a class="logo" href="HomePage.html">
+                    <img class="logoImg" src="../static/Assets/logo.svg" alt="Story Vault" />
+                </a>
+
+                <form class="search" action="#" method="get">
+                    <input class="searchIn" type="search" name="q" placeholder="Введите запрос" />
+                    <button class="searchBtn" type="submit" aria-label="Найти">
+                        <span class="ico icoSearch" aria-hidden="true"></span>
+                    </button>
+                </form>
+            </header>
+
+            <main class="feed feedVideo">
+                <p id="videoPageErr" class="videoPageErr" hidden></p>
+
+                <div id="videoPageMain" hidden>
+                    <div class="videoToolbar">
+                        <select id="vChannelSelect" class="videoChannelSelect" aria-label="Добавить в канал"></select>
+                        <button type="button" class="icoAct icoAct--iconOnly" id="vBtnEdit" aria-label="Редактировать">
+                            <span class="icoEdit icoPen" aria-hidden="true"></span>
+                        </button>
+                        <button type="button" class="icoAct icoAct--iconOnly" id="vBtnDel" aria-label="Удалить">
+                            <span class="icoEdit icoTrash" aria-hidden="true"></span>
+                        </button>
+                    </div>
+
+                    <div class="playerWrap">
+                        <video id="videoPlayer" class="videoPlayer" controls playsinline></video>
+                    </div>
+
+                    <div id="videoView">
+                        <h1 id="videoTitleView" class="videoPageTitle"></h1>
+                        <p id="videoDescView" class="videoPageDesc"></p>
+                    </div>
+
+                    <form id="videoEditForm" class="videoEditForm" hidden novalidate>
+                        <label class="field">
+                            <span class="fieldL">Название *</span>
+                            <input id="videoTitleIn" class="fieldIn" type="text" />
+                            <span id="videoTitleFieldErr" class="fieldErr"></span>
+                        </label>
+                        <label class="field">
+                            <span class="fieldL">Описание</span>
+                            <textarea id="videoDescIn" class="fieldTa" rows="4" maxlength="500"></textarea>
+                            <span id="videoDescFieldErr" class="fieldErr"></span>
+                        </label>
+                        <div class="editFormActions">
+                            <button type="button" class="icoAct icoAct--iconOnly" id="vBtnSave" aria-label="Сохранить">
+                                <span class="icoEdit icoCheck" aria-hidden="true"></span>
+                            </button>
+                            <button type="button" class="icoAct icoAct--iconOnly" id="vBtnCancel" aria-label="Отмена">
+                                <span class="icoEdit icoClose" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <section class="videoComments" id="videoComments" aria-labelledby="videoCommentsTitle">
+                        <h2 id="videoCommentsTitle" class="videoCommentsTitle">Комментарии</h2>
+                        <ul id="commentList" class="commentList"></ul>
+                        <p id="commentEmpty" class="commentEmpty" hidden>Пока нет комментариев</p>
+                        <form id="commentForm" class="commentForm" novalidate>
+                            <label class="field">
+                                <span class="fieldL">Новый комментарий</span>
+                                <textarea id="commentIn" class="fieldTa" rows="3" maxlength="500" placeholder="Напишите комментарий…"></textarea>
+                                <span id="commentErr" class="fieldErr"></span>
+                            </label>
+                            <button type="submit" class="uploadBtn commentSubmit">Отправить</button>
+                        </form>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <a class="fBtn" href="HomePage.html">
+            <span class="ico icoHome" aria-hidden="true"></span>
+            <span class="fTxt">Главная</span>
+        </a>
+        <a class="fBtn fCreate" href="Create.html" aria-label="Создать">
+            <span class="icoBig icoCreateBig" aria-hidden="true"></span>
+            <span class="fTxt">Создать</span>
+        </a>
+        <a class="fBtn" href="Channels.html">
+            <span class="ico icoChannels" aria-hidden="true"></span>
+            <span class="fTxt">Каналы</span>
+        </a>
+    </footer>
+
+    <div id="vDelModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="vDelModalTitle">
+        <div class="modalBg" id="vDelModalBg"></div>
+        <div class="modalBox">
+            <h3 id="vDelModalTitle" class="modalTitle">Удалить видео?</h3>
+            <p class="modalText">Видео будет удалено из списка в этой сессии.</p>
+            <div class="modalBtns">
+                <button type="button" class="modalBtn modalBtn--no" id="vDelModalNo">Отмена</button>
+                <button type="button" class="modalBtn modalBtn--yes" id="vDelModalYes">Удалить</button>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="../js/app.js"></script>
+</body>
+</html>
